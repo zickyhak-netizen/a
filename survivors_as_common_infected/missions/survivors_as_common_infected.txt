@@ -1,0 +1,17 @@
+"mission"
+{
+    "Name"          "Survivors as Common Infected"
+    "Version"       "1"
+    "Author"        "zickyhak-netizen"
+    "Description"   "Play as common infected models. Survivor gameplay stays intact."
+    "Mode"          "mutation"
+    "base"          "coop"
+    "modes"
+    {
+        "coop"      "1"
+    }
+    "Scripts"
+    {
+        "coop"      "scripts/vscripts/survivors_as_common_infected.nut"
+    }
+}
