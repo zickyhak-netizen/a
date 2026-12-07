@@ -5,5 +5,5 @@
     addonversion "1.0"
     addontagline "Adds a friendly Male 09 survivor bot."
     addonauthor "zickyhak-netizen"
-    addon description "Replaces the hostile Church Survivor setup with a separate friendly survivor bot. The original Church Survivor's hostile behavior is not used."
+    addondescription "Replaces the hostile Church Survivor NPC with a separate friendly survivor bot using standard survivor AI."
 }
