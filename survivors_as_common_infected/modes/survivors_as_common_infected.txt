@@ -1,0 +1,8 @@
+"survivors_as_common_infected"
+{
+    "base"          "coop"
+    "maxplayers"    "4"
+    "DisplayTitle"  "Survivors as Common Infected"
+    "Description"   "Play as common infected while remaining on the survivor team."
+    "Author"        "zickyhak-netizen"
+}
