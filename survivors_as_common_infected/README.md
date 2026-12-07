@@ -1,21 +1,22 @@
 # Survivors as Common Infected
 
-A Left 4 Dead 2 co-op mutation that changes the four survivor player models to built-in common infected models. Players remain on the survivor team and keep survivor weapons, health, items and objectives.
+A Left 4 Dead 2 co-op mutation that changes survivor player models to built-in common infected models. Players remain on the survivor team.
 
-## Install
+## Build and install
 
-1. Copy the `survivors_as_common_infected` folder into:
-   `Left 4 Dead 2/left4dead2/addons/`
-2. Start the game and select **Survivors as Common Infected** from the co-op mutation list.
+This is a source folder in the repository, not a ready-to-install VPK.
 
-## Model assignment
+1. Download the `survivors_as_common_infected` folder.
+2. Keep its internal structure exactly as-is: `addoninfo.txt`, `modes/`, and `scripts/vscripts/`.
+3. Use the Left 4 Dead 2 Authoring Tools' `vpk.exe`: drag the `survivors_as_common_infected` folder onto `vpk.exe`. It should create `survivors_as_common_infected.vpk`.
+4. Put that VPK in `Left 4 Dead 2/left4dead2/addons/`.
+5. Launch the game and choose **Survivors as Common Infected** from the mutation list. You can also test from the console with `map c1m1_hotel survivors_as_common_infected`.
 
-The script assigns a built-in model based on the player's user ID:
-- Common male, T-shirt and cargo pants
-- Common male, dress shirt and jeans
-- Common male, formal outfit
-- Common female, tank top and jeans
+## What it changes
 
-## Notes
+- Assigns four built-in common infected models to survivor players based on their user IDs.
+- Does not change teams, weapons, health, items, or objectives.
 
-This is a VScript model swap, not a replacement of the original survivor model files. Common infected models use a different skeleton from survivor models, so some survivor animations may look distorted. This version has not yet been runtime-tested in-game.
+## Compatibility note
+
+Common infected have a different skeleton and animation set from survivors. Even if the model swap works, survivor animations may look distorted. This source has not been runtime-tested in-game.
