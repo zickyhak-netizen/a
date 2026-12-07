@@ -2,8 +2,8 @@
 {
     addonSteamAppID 550
     addontitle "Male 09 - Independent Survivor Bot"
-    addonversion "1.0"
+    addonversion "1.1"
     addontagline "Adds a friendly Male 09 survivor bot."
     addonauthor "zickyhak-netizen"
-    addondescription "Replaces the hostile Church Survivor NPC with a separate friendly survivor bot using standard survivor AI."
+    addondescription "Adds a separate friendly survivor bot using standard survivor AI. Does not load the hostile Church Survivor AI."
 }
