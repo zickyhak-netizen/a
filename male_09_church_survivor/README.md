@@ -1,16 +1,17 @@
 # Male 09 Independent Survivor
 
-A separate friendly survivor bot using the supplied Male 09 model.
+A separate friendly survivor-bot addon using the supplied Male 09 model.
 
-## Behavior
-- Uses the Church Survivor encounter as the placement reference on Death Toll's church map (`c10m4_mainstreet`).
-- Replaces the hostile Church Survivor NPC with a normal friendly survivor bot. The Church Survivor's hostile behavior script is not included.
-- The bot should travel with the team into Death Toll's next map.
-- On other campaigns, it is added as a normal friendly survivor when the map starts, unless a Male 09 bot is already present.
-- Uses the requested model path: `models/humans/surviors/male_09_01.mdl`.
+## Intended behavior
+- Do not load the Church Survivor's hostile AI.
+- Keep the original Death Toll church encounter untouched.
+- Add the Male 09 survivor after the church encounter, and on maps in the other campaigns.
+- Use the requested model path: `models/humans/surviors/male_09_01.mdl`.
 
-## Model assets
-The model and its materials must be installed at the path above. The source archive `male_09 survivor.zip` remains in the repository root; its contents still need to be extracted into the addon folder before this is a self-contained install.
+## Current status
+The VScript entry point and bot script are present. The bot script has been made safer: it no longer kills the first arbitrary `npc_survivor` it finds.
+
+**This folder is not yet a complete, tested addon.** The Male 09 model/material files have not been extracted from `male_09 survivor.zip` into this folder, and the original Church Survivor archive has not yet been inspected to identify its exact spawn entity and encounter placement. The current script therefore does not yet reliably replace that custom NPC or guarantee the requested church-room spawn.
 
 ## Install
-Copy this folder into `Left 4 Dead 2/left4dead2/addons/`.
+Do not install this folder as a finished addon yet. Extract the model archive into the addon at the requested model path, then finish and test the encounter integration.
