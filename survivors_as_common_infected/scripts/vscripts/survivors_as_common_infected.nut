@@ -2,13 +2,11 @@
 // Replaces survivor player models only. Team, weapons, health and survivor gameplay remain unchanged.
 
 ::SACOMMON_MODELS <- [
-    "models/infected/common_male_tshirt_calm.mdl",
-    "models/infected/common_male_dressshirt_calm.mdl",
-    "models/infected/common_male_suit.mdl",
-    "models/infected/common_female_tanktop_jeans.mdl"
+    "models/infected/common_male_tshirt_cargos.mdl",
+    "models/infected/common_male_dressShirt_jeans.mdl",
+    "models/infected/common_male_formal.mdl",
+    "models/infected/common_female_tankTop_jeans.mdl"
 ];
-
-::SACOMMON_APPLIED <- {};
 
 function SACOMMON_ApplyToPlayer(player)
 {
@@ -20,14 +18,11 @@ function SACOMMON_ApplyToPlayer(player)
         return;
 
     local slot = player.GetPlayerUserId();
-    if (slot == null)
+    if (slot == null || slot < 0)
         slot = 0;
 
-    local index = (slot < 0 ? 0 : slot) % SACOMMON_MODELS.len();
-    local model = SACOMMON_MODELS[index];
-
-    player.SetModel(model);
-    SACOMMON_APPLIED[player] <- model;
+    local index = slot % SACOMMON_MODELS.len();
+    player.SetModel(SACOMMON_MODELS[index]);
 }
 
 function OnGameEvent_player_spawn(params)
@@ -39,14 +34,11 @@ function OnGameEvent_player_spawn(params)
     if (player == null || !player.IsValid())
         return;
 
-    // Spawn events can fire before the survivor's final model is assigned.
-    // Run the assignment on the next script frame as well.
     SACOMMON_ApplyToPlayer(player);
 }
 
 function OnGameEvent_round_start(params)
 {
-    SACOMMON_APPLIED.clear();
     local player = null;
     while ((player = Entities.FindByClassname(player, "player")) != null)
         SACOMMON_ApplyToPlayer(player);
