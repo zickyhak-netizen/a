@@ -1,19 +1,29 @@
 // Male 09 Independent Survivor Bot
-// This deliberately does NOT run or preserve the original Church Survivor AI.
+// Uses stock survivor bot AI. No Church Survivor hostility or targeting logic is loaded.
 
 ::MALE09_BOT_MODEL <- "models/survivors/survivor_gambler.mdl";
 ::MALE09_BOT_SPAWNED <- false;
 
 function Male09_FindChurchSurvivorOrigin()
 {
-    // The Church Survivor is an NPC in the Death Toll church map.
-    // Reuse only its position, never its behavior or entity.
+    // Capture the Church Guy's location, then remove that hostile NPC.
     local ent = null;
     while ((ent = Entities.FindByClassname(ent, "npc_survivor")) != null)
     {
-        local model = ent.GetModelName();
-        if (model != null && model != "")
-            return ent.GetOrigin();
+        local origin = ent.GetOrigin();
+        ent.Kill();
+        return origin;
+    }
+    return null;
+}
+
+function Male09_FindExistingBot()
+{
+    local ent = null;
+    while ((ent = Entities.FindByClassname(ent, "player")) != null)
+    {
+        if (ent.IsSurvivor() && ent.GetModelName() == MALE09_BOT_MODEL)
+            return ent;
     }
     return null;
 }
@@ -39,8 +49,12 @@ function Male09_SpawnBot()
         return;
     MALE09_BOT_SPAWNED = true;
 
-    local spawnOrigin = null;
+    // Prevent duplicate bots if the survivor roster carries across a map change.
+    if (Male09_FindExistingBot() != null)
+        return;
+
     local mapName = GetMapName();
+    local spawnOrigin = null;
 
     if (mapName == "c10m4_mainstreet")
         spawnOrigin = Male09_FindChurchSurvivorOrigin();
@@ -48,7 +62,7 @@ function Male09_SpawnBot()
     if (spawnOrigin == null)
         spawnOrigin = Male09_FindFallbackSpawn();
 
-    // Create a normal friendly survivor bot, not a converted Church Guy.
+    // This is a new, ordinary friendly survivor bot, not a converted Church Guy.
     local bot = Director.CreateSurvivorBot("Nick");
     if (bot == null)
     {
