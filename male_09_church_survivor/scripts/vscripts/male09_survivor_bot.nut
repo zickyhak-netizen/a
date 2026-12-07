@@ -1,5 +1,5 @@
-// Male 09 independent friendly survivor.
-// The Church Survivor's hostile VScript is deliberately NOT included.
+// Male 09 independent friendly survivor bot.
+// Deliberately does not include or execute the Church Survivor's hostile AI.
 
 ::MALE09_BOT_MODEL <- "models/humans/surviors/male_09_01.mdl";
 ::MALE09_BOT_SPAWN_PENDING <- false;
@@ -15,42 +15,41 @@ function Male09_FindBot()
     return null;
 }
 
-function Male09_FindChurchGuy()
-{
-    // The original Church Survivor is used only as a spawn-location marker.
-    // Remove that hostile NPC and replace him with a normal survivor bot.
-    local ent = null;
-    while ((ent = Entities.FindByClassname(ent, "npc_survivor")) != null)
-    {
-        local pos = ent.GetOrigin();
-        ent.Kill();
-        return pos;
-    }
-    return null;
-}
-
 function Male09_FindSpawnPosition()
 {
-    local posEnt = null;
-    while ((posEnt = Entities.FindByClassname(posEnt, "info_survivor_position")) != null)
-        return posEnt.GetOrigin();
+    // Use a named church encounter entity as a location marker if present.
+    // Never kill arbitrary npc_survivor entities.
+    if (GetMapName() == "c10m4_mainstreet")
+    {
+        local ent = null;
+        while ((ent = Entities.FindByName(ent, "*church*")) != null)
+        {
+            if (ent.IsValid())
+                return ent.GetOrigin();
+        }
+    }
 
     local survivor = null;
     while ((survivor = Entities.FindByClassname(survivor, "player")) != null)
     {
         if (survivor.IsValid() && survivor.IsSurvivor())
-            return survivor.GetOrigin() + Vector(80, 0, 0);
+            return survivor.GetOrigin() + Vector(96, 0, 0);
     }
+
+    local spawn = null;
+    while ((spawn = Entities.FindByClassname(spawn, "info_survivor_position")) != null)
+        return spawn.GetOrigin();
+
     return Vector(0, 0, 0);
 }
 
 function Male09_ShouldSpawnOnThisMap()
 {
+    // The Death Toll church encounter remains untouched. Join the team
+    // after that encounter, then spawn on maps in all other campaigns.
     local map = GetMapName();
-
-    // Death Toll: wait until the actual church map, then let the bot travel
-    // naturally into the finale map with the rest of the team.
-    if (map == "c10m1_caves" || map == "c10m2_drainage" || map == "c10m3_ranchhouse")
+    if (map == "c10m1_caves" || map == "c10m2_drainage" ||
+        map == "c10m3_ranchhouse" || map == "c10m4_mainstreet")
         return false;
 
     return true;
@@ -58,26 +57,18 @@ function Male09_ShouldSpawnOnThisMap()
 
 function Male09_Spawn()
 {
-    if (Male09_FindBot() != null || !Male09_ShouldSpawnOnThisMap())
+    if (!Male09_ShouldSpawnOnThisMap() || Male09_FindBot() != null)
         return;
-
-    local origin = null;
-    if (GetMapName() == "c10m4_mainstreet")
-        origin = Male09_FindChurchGuy();
-
-    if (origin == null)
-        origin = Male09_FindSpawnPosition();
 
     local bot = Director.CreateSurvivorBot("Nick");
     if (bot == null)
     {
-        printl("[Male 09] CreateSurvivorBot failed.");
+        printl("[Male 09] CreateSurvivorBot failed on " + GetMapName());
         return;
     }
 
     bot.SetModel(MALE09_BOT_MODEL);
-    bot.SetOrigin(origin + Vector(32, 0, 0));
-    bot.SetAngles(QAngle(0, 0, 0));
+    bot.SetOrigin(Male09_FindSpawnPosition());
     bot.SetHealth(100);
     printl("[Male 09] Friendly survivor added on " + GetMapName());
 }
@@ -88,8 +79,7 @@ function OnGameEvent_round_start(params)
         return;
 
     MALE09_BOT_SPAWN_PENDING = true;
-    // Let the map's survivor entities finish spawning before checking roster.
-    DoEntFire("worldspawn", "RunScriptCode", "Male09_Spawn()", 2.0, null, null);
+    DoEntFire("worldspawn", "RunScriptCode", "Male09_Spawn()", 3.0, null, null);
 }
 
 __CollectEventCallbacks(this, "OnGameEvent_", "GameEventCallbacks", RegisterScriptGameEventListener);
