@@ -2,7 +2,8 @@
 {
     addonSteamAppID "550"
     addontitle "Survivors as Common Infected"
-    addonversion "1.0"
+    addonversion "2"
     addonauthor "zickyhak-netizen"
-    addonDescription "A mutation that replaces the four survivor player models with common infected models."
+    addonDescription "Co-op mutation: survivor players use common infected models."
+    addonContent_Script 1
 }
